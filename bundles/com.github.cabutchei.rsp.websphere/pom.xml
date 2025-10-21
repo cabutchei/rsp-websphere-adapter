@@ -41,9 +41,15 @@
     <scope>provided</scope>
   </dependency>
   <dependency>
-      <groupId>org.jboss.tools.rsp.framework.bundles</groupId>
-      <artifactId>org.jboss.tools.rsp.foundation.core</artifactId>
-      <version>0.26.7.Final</version>
+    <groupId>org.jboss.tools.rsp.framework.bundles</groupId>
+    <artifactId>org.jboss.tools.rsp.foundation.core</artifactId>
+    <version>0.26.7.Final</version>
+  </dependency>
+  <dependency>
+    <groupId>org.eclipse.lsp4j</groupId>
+    <artifactId>org.eclipse.lsp4j</artifactId>
+    <version>0.24.0</version>
+    <scope>provided</scope>
   </dependency>
   <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
