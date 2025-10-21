@@ -1,0 +1,96 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/
+ 2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://
+ maven.apache.org/xsd/maven-4.0.0.xsd">
+   <modelVersion>4.0.0</modelVersion>
+   <parent>
+     <groupId>com.github.cabutchei.rsp</groupId>
+     <artifactId>rsp-websphere-adapter</artifactId>
+     <version>0.1.0-SNAPSHOT</version>
+     <relativePath>../../pom.xml</relativePath>
+   </parent>
+   <artifactId>com.github.cabutchei.rsp.websphere</artifactId>
+   <packaging>bundle</packaging><dependencies>
+    <!-- RSP SPI: adjust coordinates to your rsp-server version -->
+  <dependency>
+    <groupId>org.jboss.tools.rsp.framework.bundles</groupId>
+    <artifactId>org.jboss.tools.rsp.server.spi</artifactId>
+    <version>0.26.7.Final</version>
+    <scope>provided</scope>
+  </dependency>
+
+  <!-- RSP API (for org.jboss.tools.rsp.api.dao.*) -->
+  <dependency>
+    <groupId>org.jboss.tools.rsp.api.bundles</groupId>
+    <artifactId>org.jboss.tools.rsp.api</artifactId>
+    <version>0.26.7.Final</version>
+    <scope>provided</scope>
+  </dependency>
+
+  <!-- If you use launching APIs elsewhere -->
+  <dependency>
+    <groupId>org.jboss.tools.rsp.framework.bundles</groupId>
+    <artifactId>org.jboss.tools.rsp.launching</artifactId>
+    <version>0.26.7.Final</version>
+    <scope>provided</scope>
+  </dependency>
+  <dependency>
+    <groupId>org.jboss.tools.rsp.framework.bundles</groupId>
+    <artifactId>org.jboss.tools.rsp.launching.java</artifactId>
+    <version>0.26.7.Final</version>
+    <scope>provided</scope>
+  </dependency>
+  <dependency>
+      <groupId>org.jboss.tools.rsp.framework.bundles</groupId>
+      <artifactId>org.jboss.tools.rsp.foundation.core</artifactId>
+      <version>0.26.7.Final</version>
+  </dependency>
+  <dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.20.0</version>
+    <scope>provided</scope>
+</dependency>
+    <!-- OSGi / DS annotations (if used) -->
+    <dependency>
+      <groupId>org.osgi</groupId>
+      <artifactId>org.osgi.service.component.annotations</artifactId>
+      <version>1.5.1</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+<repositories>
+  <repository>
+    <id>central</id>
+    <name>Maven Central</name>
+    <url>https://repo1.maven.org/maven2/</url>
+  </repository>
+  <repository>
+    <id>jboss-public-repository-group</id>
+    <url>https://repository.jboss.org/nexus/content/repositories/releases/</url>
+  </repository>
+</repositories>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <version>5.1.8</version>
+        <extensions>true</extensions>
+        <configuration>
+          <instructions>
+            <Bundle-SymbolicName>com.github.cabutchei.rsp.websphere</Bundle-SymbolicName>
+            <Bundle-Name>RSP WebSphere Adapter (Windows Base)</Bundle-Name>
+            <Bundle-Version>${project.version}</Bundle-Version>
+            <Export-Package>com.github.cabutchei.rsp.websphere</Export-Package>
+            <Import-Package>
+              org.osgi.framework,*
+            </Import-Package>
+            <Bundle-Activator></Bundle-Activator>
+            <_dsannotations>*</_dsannotations>
+          </instructions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
